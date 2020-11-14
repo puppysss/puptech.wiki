@@ -75,9 +75,9 @@ plibCommon are included in all of plib libraries and includes plibError. based o
 |plibErrorLib|0011 0000|
 
 The error value of plib has 1-byte size of both Message front 4 digits and Type back 4 digits from the middle. zero-value as null of error is that any error isn't happened. Type has four cases of Parameter, Reference about pointer operation, Lib from other libraries.
-+ plibErrorParameter : In case of Null, some parameters of a function have null value of pointers so users should not input null value.
++ __plibErrorParameter__ : In case of Null, some parameters of a function have null value of pointers so users should not input null value.
 Violation, the paramters are out of range those should be in, not matched to the condition those have.
-+ plibErrorReference : In case of Null, some locals have null value so could access null address.
++ __plibErrorReference__ : In case of Null, some locals have null value so could access null address.
 Index, some locals could access a memory not allowed to access by os because of invalid counting of index.
 Violation, like the case of Index, some locals could access a not allowed memory.
 ## 3.3 Types
@@ -92,8 +92,8 @@ Violation, like the case of Index, some locals could access a not allowed memory
 Any function in plib are terminated at the point that occured an error as the error value is stored in the global of plibError.
 
 ## 3.5 Functions
-+ Macro plibError_getType(  ) : A result of masking Message of plibError to zero value
-+ MacroplibError_getMessage(  ) : A result of masking Type of plibError to zero value
++ __Macro plibError_getType(  )__ : A result of masking Message of plibError to zero value
++ __MacroplibError_getMessage(  )__ : A result of masking Type of plibError to zero value
 
 # 4. plibCommon
 ## 4.1 Includes
@@ -112,8 +112,8 @@ Any function in plib are terminated at the point that occured an error as the er
 |plibCommonCountType|following the policy of plib|
 |plibCommonAnyType|unsigned 1 byte|
 
-+ plibCommonCountType :	This is for counting index and unsigned type. the size of it could be changed the policy so you should check it in plibCommon.h.
-+ plibCommonAnyType : This is alternative to void pointer type and could be operated with calculating addresses of any type by one byte.
++ __plibCommonCountType__ :	This is for counting index and unsigned type. the size of it could be changed the policy so you should check it in plibCommon.h.
++ __plibCommonAnyType__ : This is alternative to void pointer type and could be operated with calculating addresses of any type by one byte.
 
 # 5. plibDataChain
 ## 5.1 Includes
@@ -126,15 +126,15 @@ Any function in plib are terminated at the point that occured an error as the er
 |:-|:-:|
 |plibDataChain|Structure|
 
-+ plibDataChain : If one node exists only then both Left and Right point to self node.
-	+ struct plibDataChain *Left : a pointer to a left node
-	+ struct plibDataChain *Right : a pointer to a right node
-	+ plibCommonAnyType *Value : a memory pointer having a value
++ __plibDataChain__ : If one node exists only then both Left and Right point to self node.
+	+ __struct plibDataChain *Left__ : a pointer to a left node
+	+ __struct plibDataChain *Right__ : a pointer to a right node
+	+ __plibCommonAnyType *Value__ : a memory pointer having a value
 
 ## 5.3 Functions
-+ void plibDataChain_push( bool Direction , struct plibDataChain **EntryNode , struct plibDataChain *NewNode ) : NewNode is inserted into the node that EntryNode points with Driection that means pointing Left if it is false or Right if true.
-+ struct plibDataChain* plibDataChain_pop( bool Direction , struct plibDataChain **EntryNode ) : It returns a node by Direction from EntryNode.
-+ struct plibDataChain* plibDataChain_lookup( bool Direction , plibCommonCountType Index , struct plibDataChain *ThisNode ) : This returns a node address by Index through Direction.
++ __void plibDataChain_push( bool Direction , struct plibDataChain **EntryNode , struct plibDataChain *NewNode )__ : NewNode is inserted into the node that EntryNode points with Driection that means pointing Left if it is false or Right if true.
++ __struct plibDataChain* plibDataChain_pop( bool Direction , struct plibDataChain **EntryNode )__ : It returns a node by Direction from EntryNode.
++ __struct plibDataChain* plibDataChain_lookup( bool Direction , plibCommonCountType Index , struct plibDataChain *ThisNode )__ : This returns a node address by Index through Direction.
 You can see the details of Chain structure in plibManualDataChainEng.
 
 # 6. plibDataHBST
@@ -154,12 +154,12 @@ You can see the details of Chain structure in plibManualDataChainEng.
 |plibDataHBSTStatusEqual|2|
 
 plibErrorDataHBST is equal to plibErrorLib.
-+ plibDataHBSTErrorExistance : A node to pop existed early.
-+ plibDataHBSTErrorNoExistance : A node to pop or to look up doesn't exist.
-+ plibDataHBSTErrorUnknownStatus : The result comparing keys of nodes is not in 3 cases of Less, Great and Equal.
-+ plibDataHBSTStatusLess : The value of first key is smaller than second thing.
-+ plibDataHBSTStatusGreat : The value of first key is bigger than second thing.
-+ plibDataHBSTStatusEqual : Both two values of first and second are same.
++ __plibDataHBSTErrorExistance__ : A node to pop existed early.
++ __plibDataHBSTErrorNoExistance__ : A node to pop or to look up doesn't exist.
++ __plibDataHBSTErrorUnknownStatus__ : The result comparing keys of nodes is not in 3 cases of Less, Great and Equal.
++ __plibDataHBSTStatusLess__ : The value of first key is smaller than second thing.
++ __plibDataHBSTStatusGreat__ : The value of first key is bigger than second thing.
++ __plibDataHBSTStatusEqual__ : Both two values of first and second are same.
 ## 6.3 Type
 |identifier|size|
 |:-|:-:|
@@ -169,31 +169,31 @@ plibErrorDataHBST is equal to plibErrorLib.
 |plibDataHBSTStatusFxType|Function Type|
 |plibDataHBSTTraversalFxType|Function Type|
 
-+ plibDataHBSTStatus : This is an enumeration having constants of plibDataHBSTStatusLess, plibDataHBSTStatusGreat, plibDataHBSTStatusEqual.
-+ plibDataHBSTSub : This is used the member from plibDataHBST nodes called Sub for a node to be able to have a tree.
-	+ plibCommonCountType Count : count of sub nodes
-	+ struct plibDataHBST *RootNode : root entry for sub nodes
-+ plibDataHBST : 
-	+ plibCommonAnyType *Key : a memory pointer having a value of a key
-	+ plibCommonAnyType *Value : a memory pointer having a value
-	+ struct plibDataHBST *Top : a node pointer to its parent node
-	+ struct plibDataHBST *Left : a node pointer to its left child node
-	+ struct plibDataHBST *Right : a node pointer to its right child node
-	+ struct plibCommonCountType SuperIndex : an index number of its super node pointing it
-	+ struct plibDataHBST *Super : a node pointer to its super node
-	+ plibCommonCountType SubLength : counts of sub trees
-	+ struct plibDataHBSTSub *Sub : a sub tree pointer 
-+ enum plibDataHBSTStatus ( *plibDataHBSTStatusFxType )( plibCommonAnyType *Key1 , plibCommonAnyType *Key2 ) : It returns a constant of plibDataHBSTStatus through comparing two values of keys.
-+ void ( *plibDataHBSTTraversalFxType )( plibCommonAnyType *Key1 , struct plibDataHBST *TraversedNode , plibCommonCountType Index , plibCommonAnyType *Data ) : It is called with an index of a super node and visited nodes. Data becomes a pointer for any variable necessary for processing something.
++ __plibDataHBSTStatus__ : This is an enumeration having constants of plibDataHBSTStatusLess, plibDataHBSTStatusGreat, plibDataHBSTStatusEqual.
++ __plibDataHBSTSub__ : This is used the member from plibDataHBST nodes called Sub for a node to be able to have a tree.
+	+ __plibCommonCountType Count__ : count of sub nodes
+	+ __struct plibDataHBST *RootNode__ : root entry for sub nodes
++ __plibDataHBST__ : 
+	+ __plibCommonAnyType *Key__ : a memory pointer having a value of a key
+	+ __plibCommonAnyType *Value__ : a memory pointer having a value
+	+ __struct plibDataHBST *Top__ : a node pointer to its parent node
+	+ __struct plibDataHBST *Left__ : a node pointer to its left child node
+	+ __struct plibDataHBST *Right__ : a node pointer to its right child node
+	+ __struct plibCommonCountType SuperIndex__ : an index number of its super node pointing it
+	+ __struct plibDataHBST *Super__ : a node pointer to its super node
+	+ __plibCommonCountType SubLength__ : counts of sub trees
+	+ __struct plibDataHBSTSub *Sub__ : a sub tree pointer 
++ __enum plibDataHBSTStatus ( *plibDataHBSTStatusFxType )( plibCommonAnyType *Key1 , plibCommonAnyType *Key2 )__ : It returns a constant of plibDataHBSTStatus through comparing two values of keys.
++ __void ( *plibDataHBSTTraversalFxType )( plibCommonAnyType *Key1 , struct plibDataHBST *TraversedNode , plibCommonCountType Index , plibCommonAnyType *Data )__ : It is called with an index of a super node and visited nodes. Data becomes a pointer for any variable necessary for processing something.
 
 ## 6.4 Functions
-+ void plibDataHBST_initialize( struct plibDataHBST *Node ) : All members of a node are initialized to null or zero.
-+ void plibDataHBST_push( struct plibDataHBST **EntryNode , struct plibDataHBST *NewNode , plibDataHBSTStatusFxType StatusFx ) : It inserts NewNode to the node pointed by EntryNode. StatusFx decides the return value by comparing key values on all HBST operation functions.
-+ struct plibDataHBST* plibDataHBST_pop( struct plibDataHBST **EntryNode , plibCommonAnyType *Key , plibDataHBSTStatusFxType StatusFx ) : It returns a node having a key value matched the value of Key from EntryNode.
-+ struct plibDataHBST* plibDataHBST_lookup( struct plibDataHBST *ThisNode , plibCommonAnyType *Key , plibDataHBSTStatusFxType StatusFx ) : It returns a node having a key value matched the value of Key from EntryNode.
-+ void plibDataHBST_pushSub( struct plibDataHBST *Node , plibCommonCountType Index , struct plibDataHBST *NewNode , plibDataHBSTStatusFxType StatusFx ) : It inserts NewNode to RootNode by the Sub address + Index of Node. you should call this function clearly after initializing a node when allocating memory to Sub.
-+ struct plibDataHBST* plibDataHBST_popSub( struct plibDataHBST *Node , plibCommonCountType Index , plibCommonAnyType *Key , plibDataHBSTStatusFxType StatusFx ) : It returns a node having a key value matched the value of Key from the node of Sub address + Index of Node.
-+ void plibDataHBST_traverse( struct plibDataHBST *EntryNode , plibDataHBSTTraversalFxType TraversalFx , plibCommonAnyType *Data ) : It visits all nodes from EntryNode as searching by depth-first and sub-first. the function of TraversalFx is called with every visited node.
++ __void plibDataHBST_initialize( struct plibDataHBST *Node )__ : All members of a node are initialized to null or zero.
++ __void plibDataHBST_push( struct plibDataHBST **EntryNode , struct plibDataHBST *NewNode , plibDataHBSTStatusFxType StatusFx )__ : It inserts NewNode to the node pointed by EntryNode. StatusFx decides the return value by comparing key values on all HBST operation functions.
++ __struct plibDataHBST* plibDataHBST_pop( struct plibDataHBST **EntryNode , plibCommonAnyType *Key , plibDataHBSTStatusFxType StatusFx )__ : It returns a node having a key value matched the value of Key from EntryNode.
++ __struct plibDataHBST* plibDataHBST_lookup( struct plibDataHBST *ThisNode , plibCommonAnyType *Key , plibDataHBSTStatusFxType StatusFx )__ : It returns a node having a key value matched the value of Key from EntryNode.
++ __void plibDataHBST_pushSub( struct plibDataHBST *Node , plibCommonCountType Index , struct plibDataHBST *NewNode , plibDataHBSTStatusFxType StatusFx )__ : It inserts NewNode to RootNode by the Sub address + Index of Node. you should call this function clearly after initializing a node when allocating memory to Sub.
++ __struct plibDataHBST* plibDataHBST_popSub( struct plibDataHBST *Node , plibCommonCountType Index , plibCommonAnyType *Key , plibDataHBSTStatusFxType StatusFx )__ : It returns a node having a key value matched the value of Key from the node of Sub address + Index of Node.
++ __void plibDataHBST_traverse( struct plibDataHBST *EntryNode , plibDataHBSTTraversalFxType TraversalFx , plibCommonAnyType *Data )__ : It visits all nodes from EntryNode as searching by depth-first and sub-first. the function of TraversalFx is called with every visited node.
 You can see the details of HBST structure in plibManualDataHBST.
 
 # 7. plibMemory
@@ -212,10 +212,10 @@ You can see the details of HBST structure in plibManualDataHBST.
 |plibMemoryErrorDoubleFreeing|plibErrorMemory + 0000 0011|
 
 plibErrorMemory equals to plibErrorLib + 0001 0000.
-+ plibMemoryErrorAllocation : It means failure of allocating a memory on heap.
-+ plibMemoryErrorDeallocation : It means failure of de-allocating a memory on heap.
-+ plibMemoryErrorOutOfCount : It means there is no memory to allocate.
-+ plibMemoryErrorDoubleFreeing : It means freeing a de-allocated memory.
++ __plibMemoryErrorAllocation__ : It means failure of allocating a memory on heap.
++ __plibMemoryErrorDeallocation__ : It means failure of de-allocating a memory on heap.
++ __plibMemoryErrorOutOfCount__ : It means there is no memory to allocate.
++ __plibMemoryErrorDoubleFreeing__ : It means freeing a de-allocated memory.
 
 # 8. plibMemoryPool
 ## 8.1 Includes
@@ -228,20 +228,20 @@ plibErrorMemory equals to plibErrorLib + 0001 0000.
 |:-|:-:|
 |plibMemoryPool|Structure|
 
-+ plibMemoryPool : 
-	+ plibCommonCountType UnitSize : count of memory units by byte
-	+ plibCommonCountType MaxCount : total count of memory units
-	+ plibCommonCountType Count : count of allocated memories
-	+ plibCommonAnyType *AddressStart : first address of a memory pool
-	+ plibCommonAnyType *AddressEnd : last address of a memory pool
-	+ plibCommonAnyType **AddressStack : a stack pointer of memory addresses able to allocate
++ __plibMemoryPool__ : 
+	+ __plibCommonCountType UnitSize__ : count of memory units by byte
+	+ __plibCommonCountType MaxCount__ : total count of memory units
+	+ __plibCommonCountType Count__ : count of allocated memories
+	+ __plibCommonAnyType *AddressStart__ : first address of a memory pool
+	+ __plibCommonAnyType *AddressEnd__ : last address of a memory pool
+	+ __plibCommonAnyType **AddressStack__ : a stack pointer of memory addresses able to allocate
 
 ## 8.3 Functions
-+ void plibMemoryPool_initialize( struct plibMemoryPool *Pool ) : It initialize the address stack of memory pool in order.
-+ struct plibMemoryPool* plibMemoryPool_create( plibCommonCountType UnitSize , plibCommonCountType MaxCount ) : It returns a memory pool after creating it.
-+ void plibMemoryPool_delete( struct plibMemoryPool **Pool ) : It deletes a memory pool.
-+ plibCommonAnyType* plibMemoryPool_allocate( struct plibMemoryPool *Pool ) : It returns a first address able to allocate from the address stack of a memory pool.
-+ void plibMemoryPool_deallocate( struct plibMemoryPool *Pool , plibCommonAnyType **UsedAddress ) : It inserts an allocated memory into the address stack.
++ __void plibMemoryPool_initialize( struct plibMemoryPool *Pool )__ : It initialize the address stack of memory pool in order.
++ __struct plibMemoryPool* plibMemoryPool_create( plibCommonCountType UnitSize , plibCommonCountType MaxCount )__ : It returns a memory pool after creating it.
++ __void plibMemoryPool_delete( struct plibMemoryPool **Pool )__ : It deletes a memory pool.
++ __plibCommonAnyType* plibMemoryPool_allocate( struct plibMemoryPool *Pool )__ : It returns a first address able to allocate from the address stack of a memory pool.
++ __void plibMemoryPool_deallocate( struct plibMemoryPool *Pool , plibCommonAnyType **UsedAddress )__ : It inserts an allocated memory into the address stack.
 
 A memory pool creates memories by unit size plus one byte. a memory is structured by one byte for flag bit and unit space and flag means allocated if it is one or not allocated if zero. users need to plan a set of memory structure and then make a pool allocate a memory for all parts you need at one time by every allocation.
 for an example that a unit has person name, age, address, contact, it is simple and better for performance that a pool allocate all of four fields at one time than that a pool allocate one fields in order.
