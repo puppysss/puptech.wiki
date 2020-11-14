@@ -143,9 +143,9 @@ Chain 데이터구조에 대한 자세한 설명은 문서 plibManualDataChain�
 ## 6.2 상수
 |식별자|값|
 |:-|:-:|
-|plibDataHBSTErrorExistance|plibErrorDataHBST + __0000 0001|
-|plibDataHBSTErrorNoExistance|plibErrorDataHBST + __0000 0010|
-|plibDataHBSTErrorUnknownStatus|plibErrorDataHBST + __0000 0011|
+|plibDataHBSTErrorExistance|plibErrorDataHBST + 0000 0001|
+|plibDataHBSTErrorNoExistance|plibErrorDataHBST + 0000 0010|
+|plibDataHBSTErrorUnknownStatus|plibErrorDataHBST + 0000 0011|
 |plibDataHBSTStatusLess|0|
 |plibDataHBSTStatusGreat|1|
 |plibDataHBSTStatusEqual|2|
@@ -189,7 +189,7 @@ plibErrorDataHBST는 plibErrorLib값과 동일합니다.
 + __struct plibDataHBST* plibDataHBST_pop( struct plibDataHBST **EntryNode , plibCommonAnyType *Key , plibDataHBSTStatusFxType StatusFx )__ : EntryNode를 루트 노드로 보고 Key의 값과 같은 Key를 가진 노드를 인출합니다.
 + __struct plibDataHBST* plibDataHBST_lookup( struct plibDataHBST *ThisNode , plibCommonAnyType *Key , plibDataHBSTStatusFxType StatusFx )__ : ThisNode를 루트 노드로 보고 Key의 값과 같은 Key를 가진 노드를 찾아 반환합니다.
 + __void plibDataHBST_pushSub( struct plibDataHBST *Node , plibCommonCountType Index , struct plibDataHBST *NewNode , plibDataHBSTStatusFxType StatusFx )__ : Node의 Sub 주소 + __Index의 RootNode에 NewNode를 삽입합니다. 주의사항으로 Sub에 메모리를 할당 시 반드시 초기화 후 해당 함수를 호출해야 합니다.
-+ __struct plibDataHBST* plibDataHBST_popSub( struct plibDataHBST *Node , plibCommonCountType Index , plibCommonAnyType *Key , plibDataHBSTStatusFxType StatusFx )__ : Node의 Sub 주소 + __Index의 RootNode에 Key의 값과 같은 Key를 가진 노드를 인출합니다.
++ __struct plibDataHBST* plibDataHBST_popSub( struct plibDataHBST *Node , plibCommonCountType Index , plibCommonAnyType *Key , plibDataHBSTStatusFxType StatusFx )__ : Node의 Sub 주소 + Index의 RootNode에 Key의 값과 같은 Key를 가진 노드를 인출합니다.
 + __void plibDataHBST_traverse( struct plibDataHBST *EntryNode , plibDataHBSTTraversalFxType TraversalFx , plibCommonAnyType *Data )__ : EntryNode를 루트 노드로 보고 깊이 및 하위 우선으로 모든 노드를 방문합니다. 방문한 노드마다 TraversalFx가 가리키는 함수를 호출합니다.
 
 # 7. plibMemory
@@ -202,12 +202,12 @@ plibErrorDataHBST는 plibErrorLib값과 동일합니다.
 ## 7.2 상수
 |식별자|값|
 |:-|:-:|
-|plibMemoryErrorAllocation|plibErrorMemory + __0000 0001|
-|plibMemoryErrorDeallocation|plibErrorMemory + __0000 0010|
-|plibMemoryErrorOutOfCount|plibErrorMemory + __0000 0011|
-|plibMemoryErrorDoubleFreeing|plibErrorMemory + __0000 0011|
+|plibMemoryErrorAllocation|plibErrorMemory + 0000 0001|
+|plibMemoryErrorDeallocation|plibErrorMemory + 0000 0010|
+|plibMemoryErrorOutOfCount|plibErrorMemory + 0000 0011|
+|plibMemoryErrorDoubleFreeing|plibErrorMemory + 0000 0011|
 
-plibErrorMemory는 plibErrorLib + __0001 0000 값과 동일합니다.
+plibErrorMemory는 plibErrorLib + 0001 0000 값과 동일합니다.
 + __plibMemoryErrorAllocation__ : 힙 메모리 할당이 실패했음을 의미합니다.
 + __plibMemoryErrorDeallocation__ : 힙 메모리 해제가 실패했음을 의미합니다.
 + __plibMemoryErrorOutOfCount__ : 할당할 메모리가 부족함을 의미합니다.
