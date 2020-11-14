@@ -242,5 +242,6 @@ plibErrorMemory equals to plibErrorLib + 0001 0000.
 + void plibMemoryPool_delete( struct plibMemoryPool **Pool ) : It deletes a memory pool.
 + plibCommonAnyType* plibMemoryPool_allocate( struct plibMemoryPool *Pool ) : It returns a first address able to allocate from the address stack of a memory pool.
 + void plibMemoryPool_deallocate( struct plibMemoryPool *Pool , plibCommonAnyType **UsedAddress ) : It inserts an allocated memory into the address stack.
+
 A memory pool creates memories by unit size plus one byte. a memory is structured by one byte for flag bit and unit space and flag means allocated if it is one or not allocated if zero. users need to plan a set of memory structure and then make a pool allocate a memory for all parts you need at one time by every allocation.
 for an example that a unit has person name, age, address, contact, it is simple and better for performance that a pool allocate all of four fields at one time than that a pool allocate one fields in order.
