@@ -135,6 +135,7 @@ Any function in plib are terminated at the point that occured an error as the er
 + __void plibDataChain_push( bool Direction , struct plibDataChain **EntryNode , struct plibDataChain *NewNode )__ : NewNode is inserted into the node that EntryNode points with Driection that means pointing Left if it is false or Right if true.
 + __struct plibDataChain* plibDataChain_pop( bool Direction , struct plibDataChain **EntryNode )__ : It returns a node by Direction from EntryNode.
 + __struct plibDataChain* plibDataChain_lookup( bool Direction , plibCommonCountType Index , struct plibDataChain *ThisNode )__ : This returns a node address by Index through Direction.
+
 You can see the details of Chain structure in (plibManualDataChainEng)[https://github.com/puppysss/puptech/wiki/plibManualDataChainEng].
 
 # 6. plibDataHBST
