@@ -136,7 +136,7 @@ Any function in plib are terminated at the point that occured an error as the er
 + __struct plibDataChain* plibDataChain_pop( bool Direction , struct plibDataChain **EntryNode )__ : It returns a node by Direction from EntryNode.
 + __struct plibDataChain* plibDataChain_lookup( bool Direction , plibCommonCountType Index , struct plibDataChain *ThisNode )__ : This returns a node address by Index through Direction.
 
-You can see the details of Chain structure in (plibManualDataChainEng)[https://github.com/puppysss/puptech/wiki/plibManualDataChainEng].
+You can see the details of Chain structure in [plibManualDataChainEng](https://github.com/puppysss/puptech/wiki/plibManualDataChainEng).
 
 # 6. plibDataHBST
 ## 6.1 Includes
