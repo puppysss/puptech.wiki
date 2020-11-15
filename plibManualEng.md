@@ -197,6 +197,8 @@ plibErrorDataHBST is equal to plibErrorLib.
 + __void plibDataHBST_traverse( struct plibDataHBST *EntryNode , plibDataHBSTTraversalFxType TraversalFx , plibCommonAnyType *Data )__ : It visits all nodes from EntryNode as searching by depth-first and sub-first. the function of TraversalFx is called with every visited node.
 You can see the details of HBST structure in plibManualDataHBST.
 
+You can see the details of HBST structure in [plibManualDataHBSTEng](plibManualDataHBSTEng).
+
 # 7. plibMemory
 ## 7.1 Includes
 |file name||
