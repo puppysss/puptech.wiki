@@ -193,6 +193,8 @@ plibErrorDataHBST는 plibErrorLib값과 동일합니다.
 + __struct plibDataHBST* plibDataHBST_popSub( struct plibDataHBST *Node , plibCommonCountType Index , plibCommonAnyType *Key , plibDataHBSTStatusFxType StatusFx )__ : Node의 Sub 주소 + Index의 RootNode에 Key의 값과 같은 Key를 가진 노드를 인출합니다.
 + __void plibDataHBST_traverse( struct plibDataHBST *EntryNode , plibDataHBSTTraversalFxType TraversalFx , plibCommonAnyType *Data )__ : EntryNode를 루트 노드로 보고 깊이 및 하위 우선으로 모든 노드를 방문합니다. 방문한 노드마다 TraversalFx가 가리키는 함수를 호출합니다.
 
+HBST 데이터구조에 대한 자세한 설명은 문서 [plibManualDataHBSTKor](https://github.com/puppysss/puptech/wiki/plibManualDataHBSTKor)를 참조해주세요.
+
 # 7. plibMemory
 ## 7.1 포함 헤더
 |파일명||
