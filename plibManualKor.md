@@ -132,7 +132,8 @@ plib 안에서 모든 함수들은 오류 발생 시 발생 지점에서 plibErr
 + __void plibDataChain_push( bool Direction , struct plibDataChain **EntryNode , struct plibDataChain *NewNode )__ : EntryNode가 가리키는 포인터에 NewNode를 Direction에 맞게 삽입시킵니다. Direction이 false이면 Left에, true이면 Right에 삽입합니다.
 + __struct plibDataChain* plibDataChain_pop( bool Direction , struct plibDataChain **EntryNode )__ : EntryNode로부터 Direction 방향에 해당되는 노드를 인출시킵니다. Direction은 위와 동일합니다.
 + __struct plibDataChain* plibDataChain_lookup( bool Direction , plibCommonCountType Index , struct plibDataChain *ThisNode )__ : ThisNode로부터 Index 만큼 Direction에 맞게 이동한 Chain 주소를 반환합니다. Direction은 위와 동일합니다.
-Chain 데이터구조에 대한 자세한 설명은 문서 plibManualDataChain을 참조해주세요.
+
+Chain 데이터구조에 대한 자세한 설명은 문서 [plibManualDataChainKor](https://github.com/puppysss/puptech/wiki/plibManualDataChainKor)을 참조해주세요.
 
 # 6. plibDataHBST
 ## 6.1 포함 헤더
