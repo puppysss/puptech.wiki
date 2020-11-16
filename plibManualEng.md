@@ -93,7 +93,7 @@ Any function in plib are terminated at the point that occured an error as the er
 
 ## 3.5 Functions
 + __Macro plibError_getType(  )__ : A result of masking Message of plibError to zero value
-+ __MacroplibError_getMessage(  )__ : A result of masking Type of plibError to zero value
++ __Macro plibError_getMessage(  )__ : A result of masking Type of plibError to zero value
 
 # 4. plibCommon
 ## 4.1 Includes
