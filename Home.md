@@ -4,8 +4,10 @@ Hello! This wiki shows the whole manual for puptech project.
 
 # plib
 [English](https://github.com/puppysss/puptech/wiki/plibManualEng)
+
 [한국어](https://github.com/puppysss/puptech/wiki/plibManualKor)
 
 # emptydb
 [English](https://github.com/puppysss/puptech/wiki/emptydbManualEng)
+
 [한국어](https://github.com/puppysss/puptech/wiki/emptydbManualKor)
