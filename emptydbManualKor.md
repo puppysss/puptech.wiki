@@ -34,7 +34,7 @@
 
 + emptydbStream : 
 ## 2.4 함수
-+ truct emptydbStream* emptydbStream_create( plibCommonCountType Length , plibCommonCountType Size ) : 
++ struct emptydbStream* emptydbStream_create( plibCommonCountType Length , plibCommonCountType Size ) : 
 + bool emptydbStream_delete( struct emptydbStream **Stream ) : 
 + plibCommonAnyType* emptydbStream_refer( struct emptydbStream *Stream , plibCommonCountType Index ) : 
 + void emptydbStream_reset( struct emptydbStream *Stream ) : 
