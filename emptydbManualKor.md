@@ -18,7 +18,7 @@
 |emptydbCommonKeyType|unsigned 8 byte|
 
 ## 2.4 함수
-+ __enum plibDataHBSTStatus emptydbCommon_compareKey( plibCommonAnyType *Key1 , plibCommonAnyType *Key2 )__ : 
++ enum plibDataHBSTStatus emptydbCommon_compareKey( plibCommonAnyType *Key1 , plibCommonAnyType *Key2 ) : 
 
 # 3. emptydbStream
 ## 2.1 포함 헤더
@@ -32,14 +32,14 @@
 |:-|:-:|
 |emptydbStream|구조체|
 
-+ __emptydbStream__ : 
++ emptydbStream : 
 ## 2.4 함수
-+ __truct emptydbStream* emptydbStream_create( plibCommonCountType Length , plibCommonCountType Size )__ : 
-+ __bool emptydbStream_delete( struct emptydbStream **Stream )__ : 
-+ __plibCommonAnyType* emptydbStream_refer( struct emptydbStream *Stream , plibCommonCountType Index )__ : 
-+ __void emptydbStream_reset( struct emptydbStream *Stream )__ : 
-+ __void emptydbStream_setKey( struct emptydbStream *Stream , emptydbCommonKeyType Key )__ : 
-+ __void emptydbStream_setNode( struct emptydbStream *Stream , struct plibDataHBST *Node )__ : 
++ truct emptydbStream* emptydbStream_create( plibCommonCountType Length , plibCommonCountType Size ) : 
++ bool emptydbStream_delete( struct emptydbStream **Stream ) : 
++ plibCommonAnyType* emptydbStream_refer( struct emptydbStream *Stream , plibCommonCountType Index ) : 
++ void emptydbStream_reset( struct emptydbStream *Stream ) : 
++ void emptydbStream_setKey( struct emptydbStream *Stream , emptydbCommonKeyType Key ) : 
++ void emptydbStream_setNode( struct emptydbStream *Stream , struct plibDataHBST *Node ) : 
 
 # 4. emptydbDB
 ## 4.1 포함 헤더
@@ -54,15 +54,15 @@
 |emptydbDB|구조체|
 |emptydbDBPropertyValueType|구조체|
 
-+ __emptydbDB__ : 
-+ __emptydbDBPropertyValueType__ : 
++ emptydbDB : 
++ emptydbDBPropertyValueType : 
 ## 4.4 함수
-+ __struct emptydbDB* emptydbDB_create( plibCommonCountType ObjectMaxCount , plibCommonCountType PropertyMaxCount )__ : 
-+ __bool emptydbDB_delete( struct emptydbDB **DB )__ : 
-+ __#define emptydbDB_referNodeFromMemory( MemoryAddress ) ( struct plibDataHBST* )( MemoryAddress )__ : 
-+ __#define emptydbDB_referKeyFromMemory( MemoryAddress ) ( MemoryAddress + sizeof( struct plibDataHBST ) )__ : 
-+ __#define emptydbDB_referSubFromMemory( MemoryAddress ) ( struct plibDataHBSTSub* )( MemoryAddress + sizeof( struct plibDataHBST ) + sizeof( emptydbCommonKeyType ) )__ : 
-+ __#define emptydbDB_referPropertyValueFromMemory( MemoryAddress ) ( MemoryAddress + sizeof( struct plibDataHBST ) + sizeof( emptydbCommonKeyType ) )__ : 
++ struct emptydbDB* emptydbDB_create( plibCommonCountType ObjectMaxCount , plibCommonCountType PropertyMaxCount ) : 
++ bool emptydbDB_delete( struct emptydbDB **DB ) : 
++ #define emptydbDB_referNodeFromMemory( MemoryAddress ) ( struct plibDataHBST* )( MemoryAddress ) : 
++ #define emptydbDB_referKeyFromMemory( MemoryAddress ) ( MemoryAddress + sizeof( struct plibDataHBST ) ) : 
++ #define emptydbDB_referSubFromMemory( MemoryAddress ) ( struct plibDataHBSTSub* )( MemoryAddress + sizeof( struct plibDataHBST ) + sizeof( emptydbCommonKeyType ) ) : 
++ #define emptydbDB_referPropertyValueFromMemory( MemoryAddress ) ( MemoryAddress + sizeof( struct plibDataHBST ) + sizeof( emptydbCommonKeyType ) ) : 
 
 # 5. emptydbProperty
 ## 5.1 포함 헤더
@@ -75,15 +75,15 @@
 |:-|:-:|
 |emptydbPropertySubIndex|1|
 
-+ __emptydbPropertySubIndex__ : 
++ emptydbPropertySubIndex : 
 ## 5.3 자료형
 ## 5.4 함수
-+ __struct plibDataHBST* emptydbProperty_create( struct emptydbDB *DB , plibCommonAnyType *Key )__ : 
-+ __void emptydbProperty_createStream( struct emptydbDB *DB , struct emptydbStream *Stream )__ : 
-+ __bool emptydbProperty_delete( struct emptydbDB *DB , plibCommonAnyType *Key )__ : 
-+ __void emptydbProperty_deleteStream( struct emptydbDB *DB , struct emptydbStream *Stream )__ : 
-+ __struct plibDataHBST* emptydbProperty_lookup( struct emptydbDB *DB , plibCommonAnyType *Key )__ : 
-+ __void emptydbProperty_lookupStream( struct emptydbDB *DB , struct emptydbStream *InputStream , struct emptydbStream *OutputStream )__ : 
++ struct plibDataHBST* emptydbProperty_create( struct emptydbDB *DB , plibCommonAnyType *Key ) : 
++ void emptydbProperty_createStream( struct emptydbDB *DB , struct emptydbStream *Stream ) : 
++ bool emptydbProperty_delete( struct emptydbDB *DB , plibCommonAnyType *Key ) : 
++ void emptydbProperty_deleteStream( struct emptydbDB *DB , struct emptydbStream *Stream ) : 
++ struct plibDataHBST* emptydbProperty_lookup( struct emptydbDB *DB , plibCommonAnyType *Key ) : 
++ void emptydbProperty_lookupStream( struct emptydbDB *DB , struct emptydbStream *InputStream , struct emptydbStream *OutputStream ) : 
 # 6. emptydbObject
 ## 6.1 포함 헤더
 |파일명||
@@ -95,19 +95,19 @@
 |:-|:-:|
 |emptydbObjectSubIndex|0|
 
-+ __emptydbObjectSubIndex__ : 
++ emptydbObjectSubIndex : 
 ## 6.3 자료형
 ## 6.4 함수
-+ __bool emptydbObject_createRoot( struct emptydbDB *DB , emptydbCommonKeyType Key )__ : 
-+ __bool emptydbObject_deleteRoot( struct emptydbDB *DB )__ : 
-+ __struct plibDataHBST* emptydbObject_create( struct emptydbDB *DB , plibCommonAnyType *Key )__ : 
-+ __void emptydbObject_createStream( struct emptydbDB *DB , struct emptydbStream *Stream )__ : 
-+ __bool emptydbObject_delete( struct emptydbDB *DB , plibCommonAnyType *Key )__ : 
-+ __void emptydbObject_deleteStream( struct emptydbDB *DB , struct emptydbStream *Stream )__ : 
-+ __void emptydbObject_flushFx( struct plibDataHBST *TraversedNode , plibCommonCountType Index , plibCommonAnyType *Data )__ : 
-+ __bool emptydbObject_pointStream( struct emptydbDB *DB , struct emptydbStream *Stream )__ : 
-+ __struct plibDataHBST* emptydbObject_lookup( struct emptydbDB *DB , plibCommonAnyType *Key )__ : 
-+ __void emptydbObject_lookupStream( struct emptydbDB *DB , struct emptydbStream *InputStream , struct emptydbStream *OutputStream )__ : 
++ bool emptydbObject_createRoot( struct emptydbDB *DB , emptydbCommonKeyType Key ) : 
++ bool emptydbObject_deleteRoot( struct emptydbDB *DB ) : 
++ struct plibDataHBST* emptydbObject_create( struct emptydbDB *DB , plibCommonAnyType *Key ) : 
++ void emptydbObject_createStream( struct emptydbDB *DB , struct emptydbStream *Stream ) : 
++ bool emptydbObject_delete( struct emptydbDB *DB , plibCommonAnyType *Key ) : 
++ void emptydbObject_deleteStream( struct emptydbDB *DB , struct emptydbStream *Stream ) : 
++ void emptydbObject_flushFx( struct plibDataHBST *TraversedNode , plibCommonCountType Index , plibCommonAnyType *Data ) : 
++ bool emptydbObject_pointStream( struct emptydbDB *DB , struct emptydbStream *Stream ) : 
++ struct plibDataHBST* emptydbObject_lookup( struct emptydbDB *DB , plibCommonAnyType *Key ) : 
++ void emptydbObject_lookupStream( struct emptydbDB *DB , struct emptydbStream *InputStream , struct emptydbStream *OutputStream ) : 
 
 # 7. emptydbFile
 ## 7.1 포함 헤더
@@ -124,13 +124,13 @@
 |emptydbFileNode|구조체|
 |emptydbFileValue|구조체|
 
-+ __emptydbFileHeader__ : 
-+ __emptydbFileNode__ : 
-+ __emptydbFileValue__ : 
++ emptydbFileHeader : 
++ emptydbFileNode : 
++ emptydbFileValue : 
 ## 7.4 함수
-+ __bool emptydbFile_write( struct emptydbDB *DB , char *FileName )__ : 
-+ __void emptydbFile_writeNode( struct plibDataHBST *TraversedNode , plibCommonCountType Index , plibCommonAnyType *Data )__ : 
-+ __struct emptydbDB* emptydbFile_read( char *FileName )__ : 
++ bool emptydbFile_write( struct emptydbDB *DB , char *FileName ) : 
++ void emptydbFile_writeNode( struct plibDataHBST *TraversedNode , plibCommonCountType Index , plibCommonAnyType *Data ) : 
++ struct emptydbDB* emptydbFile_read( char *FileName ) : 
 
 # 8. emptydb
 ## 8.1 포함 헤더
