@@ -3,6 +3,7 @@
 # 1. 개요
 ## 1.1 emptydb란
 ## 1.2 코드 구성
+![emptydbManualCode](https://user-images.githubusercontent.com/49893731/99678706-76c97880-2abe-11eb-8311-8aad2508a961.JPG)
 
 # 2. emptydbCommon
 ## 2.1 포함 헤더
