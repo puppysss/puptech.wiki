@@ -3,6 +3,7 @@
 # 1. Layout
 ## 1.1 What is emptydb
 ## 1.2 The Structure of codes
+![emptydbManualCode](https://user-images.githubusercontent.com/49893731/99678706-76c97880-2abe-11eb-8311-8aad2508a961.JPG)
 
 # 2. emptydbCommon
 ## 2.1 Includes
